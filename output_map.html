@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_2d6db86b16510c4d26a88ff719e33108 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.css"/>
+    
+                    <style>
+                        .foliumpopup {
+                            margin: auto;
+                        }
+                       .foliumpopup table{
+                            margin: auto;
+                        }
+                        .foliumpopup tr{
+                            text-align: left;
+                        }
+                        .foliumpopup th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-search@2.9.7/dist/leaflet-search.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-search@2.9.7/dist/leaflet-search.min.css"/>
+</head>
+<body>
+    
+    
+    <style>
+      .of-panel {
+        position: fixed;
+        z-index: 9999;
+        left: 12px;
+        top: 12px;
+        width: 380px;
+        padding: 12px;
+        background: rgba(255,255,255,0.96);
+        border: 1px solid rgba(0,0,0,0.12);
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      }
+      .of-title { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+      .of-title h3 { margin: 0; font-size: 14px; font-weight: 900; }
+      .of-muted { color:#666; font-size:11px; }
+      .of-pill {
+        display:inline-block; padding:2px 8px; border-radius:999px; border:1px solid rgba(0,0,0,0.12);
+        font-size:11px; font-weight:900; background:#f6f7f9;
+      }
+      .of-row { display:flex; align-items:center; gap:8px; margin-top:6px; font-size:12px; }
+      .of-swatch { width: 10px; height: 10px; border-radius: 999px; }
+      .of-hr { height: 1px; background: rgba(0,0,0,0.08); margin: 10px 0; }
+      .of-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .of-grid label { font-size: 11px; font-weight: 900; color: #333; }
+      .of-grid select, .of-grid input[type="range"] {
+        width:100%; padding:6px; border-radius:10px; border:1px solid rgba(0,0,0,0.14); font-size:12px;
+      }
+      .of-btn {
+        cursor:pointer; border:1px solid rgba(0,0,0,0.14); background:white; border-radius:10px;
+        padding:8px 10px; font-weight:900; font-size:12px;
+      }
+      .of-btn.primary { background:#0b5fff; color:white; border-color:#0b5fff; }
+      .of-btn.warn { background:#d63b3b; color:white; border-color:#d63b3b; }
+      .of-status {
+        display:flex; align-items:center; gap:8px; font-size:12px; font-weight:900; margin-top:8px;
+      }
+      .dot { width:10px; height:10px; border-radius:999px; background:#999; }
+      .dot.ok { background:#16a34a; }
+      .dot.bad { background:#d63b3b; }
+      .of-result {
+        margin-top:8px; padding:8px; border-radius:10px; border:1px solid rgba(0,0,0,0.10);
+        background:#f8fafc; font-size:12px;
+      }
+    </style>
+
+    <div class="of-panel">
+      <div class="of-title">
+        <div>
+          <h3>Proactive Detection of Optical Fiber Threats (GIS + AI)</h3>
+          <div class="of-muted">Chennai corridor • simulated CSV • rule-based explainable AI</div>
+          <div class="of-muted">Generated: 2026-02-27 16:27:25</div>
+        </div>
+        <div class="of-pill">Local • Python-only</div>
+      </div>
+
+      <div class="of-hr"></div>
+
+      <div style="font-weight:900; font-size:12px;">Legend</div>
+      <div class="of-row"><span class="of-swatch" style="background:#d63b3b;"></span><b>High Risk</b> — Immediate action (red warning icon)</div>
+      <div class="of-row"><span class="of-swatch" style="background:#f59e0b;"></span><b>Medium Risk</b> — Monitor (orange icon)</div>
+      <div class="of-row"><span class="of-swatch" style="background:#16a34a;"></span><b>Low Risk</b> — Safe (green check icon)</div>
+
+      <div class="of-row" style="margin-top:8px;"><b>Vibration risk:</b>
+        <span class="of-pill">1–3 Low</span>
+        <span class="of-pill">4–6 Medium</span>
+        <span class="of-pill">7–10 High</span>
+      </div>
+
+      <div class="of-hr"></div>
+
+      <div style="font-weight:900; font-size:12px; margin-bottom:6px;">Manual Input Controls</div>
+      <div class="of-grid">
+        <div style="grid-column:1 / span 2;">
+          <label for="ui_target_region">Apply to region</label>
+          <select id="ui_target_region">
+            <option value="__ALL__">All regions</option>
+            <option value="Potheri">Potheri</option><option value="Guduvancheri">Guduvancheri</option><option value="Urapakkam">Urapakkam</option><option value="Vandalur">Vandalur</option><option value="Perungattur">Perungattur</option><option value="Tambaram">Tambaram</option>
+          </select>
+        </div>
+        <div>
+          <label for="ui_weather">Weather</label>
+          <select id="ui_weather">
+            <option>Clear</option>
+            <option>Moderate Rain</option>
+            <option>Heavy Rain</option>
+            <option>Storm</option>
+          </select>
+        </div>
+        <div>
+          <label for="ui_vibration">Vibration (1–10)</label>
+          <input id="ui_vibration" type="range" min="1" max="10" step="1" value="5" />
+          <div class="of-muted">Value: <span id="ui_vibration_value">5</span></div>
+        </div>
+        <div>
+          <label for="ui_road">Road construction</label>
+          <select id="ui_road"><option>No</option><option>Yes</option></select>
+        </div>
+        <div>
+          <label for="ui_disaster">Disaster condition</label>
+          <select id="ui_disaster"><option>No</option><option>Yes</option></select>
+        </div>
+        <div style="grid-column:1 / span 2;">
+          <label for="ui_tamper">Signal tampering</label>
+          <select id="ui_tamper"><option>No</option><option>Yes</option></select>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+        <button class="of-btn primary" id="btn_apply">Apply inputs</button>
+        <button class="of-btn" id="btn_reset">Reset to simulated</button>
+        <button class="of-btn warn" id="btn_refresh">Refresh (randomize)</button>
+        <button class="of-btn" id="btn_show_all">Show all</button>
+      </div>
+
+      <div class="of-result">
+        <div style="font-weight:900;">Output</div>
+        <div id="ui_output_text" class="of-muted">Waiting for input…</div>
+        <div class="of-muted" style="margin-top:4px;">Last randomization: <span id="last_refresh_ts">on load…</span></div>
+      </div>
+
+      <div class="of-status">
+        <span id="ui_status_dot" class="dot"></span>
+        <span id="ui_status_text">Controls: initializing…</span>
+      </div>
+      <div class="of-muted" style="margin-top:6px;">
+        Search is separate (top-right). Selecting a region zooms in and filters to that region’s routes + risk zone.
+      </div>
+    </div>
+    
+    
+    <script>
+    window.addEventListener("load", function() {
+      try {
+        var MAP = window["map_2d6db86b16510c4d26a88ff719e33108"] || null;
+        var SEARCH = window["geo_json_94788faeea77673b8c138283cec6b9dbsearchControl"] || null;
+        var PAYLOAD = {"routeOrder": ["Potheri", "Guduvancheri", "Urapakkam", "Vandalur", "Perungattur", "Tambaram"], "markers": {"Potheri": "marker_d73bd49ef58af68615cb4b02dba016f9", "Guduvancheri": "marker_80dbb79d70d247f226ab16b8b2ef0c85", "Urapakkam": "marker_c8421e46c58fe8054810aec3760c0e37", "Vandalur": "marker_679447ea092efa1242221310925b20a9", "Perungattur": "marker_d712fa3e10f1334c81e95b87b9619281", "Tambaram": "marker_139cbe6c6573e579285bb9ab07e0c699"}, "segments": {"Potheri__Guduvancheri": "poly_line_d22ae84e0f865ee23ce7918351027496", "Guduvancheri__Urapakkam": "poly_line_97a597d941e9b033066448d0c592635a", "Urapakkam__Vandalur": "poly_line_a725468b58340e26af8e405b3a0068b3", "Vandalur__Perungattur": "poly_line_7a2dbde5e029b494dcb83a9c5f992253", "Perungattur__Tambaram": "poly_line_3256bbaf8cc4038097c468c6d303374c"}, "regionToSegments": {"Potheri": ["Potheri__Guduvancheri"], "Guduvancheri": ["Potheri__Guduvancheri", "Guduvancheri__Urapakkam"], "Urapakkam": ["Guduvancheri__Urapakkam", "Urapakkam__Vandalur"], "Vandalur": ["Urapakkam__Vandalur", "Vandalur__Perungattur"], "Perungattur": ["Vandalur__Perungattur", "Perungattur__Tambaram"], "Tambaram": ["Perungattur__Tambaram"]}, "baseByRegion": {"Potheri": {"weather": "Heavy Rain", "road_construction": "No", "disaster_condition": "Yes", "signal_tampering": "No", "vibration_intensity": 9}, "Guduvancheri": {"weather": "Clear", "road_construction": "Yes", "disaster_condition": "Yes", "signal_tampering": "Yes", "vibration_intensity": 1}, "Urapakkam": {"weather": "Storm", "road_construction": "No", "disaster_condition": "Yes", "signal_tampering": "Yes", "vibration_intensity": 9}, "Vandalur": {"weather": "Moderate Rain", "road_construction": "Yes", "disaster_condition": "Yes", "signal_tampering": "No", "vibration_intensity": 1}, "Perungattur": {"weather": "Moderate Rain", "road_construction": "Yes", "disaster_condition": "Yes", "signal_tampering": "Yes", "vibration_intensity": 6}, "Tambaram": {"weather": "Storm", "road_construction": "No", "disaster_condition": "No", "signal_tampering": "No", "vibration_intensity": 5}}};
+        if (!MAP) {
+          throw new Error("Leaflet map variable not found");
+        }
+
+        // UI helpers
+        function setStatus(ok, msg) {
+          var dot = document.getElementById("ui_status_dot");
+          var txt = document.getElementById("ui_status_text");
+          if (dot) {
+            dot.className = ok ? "dot ok" : "dot bad";
+          }
+          if (txt) {
+            txt.textContent = msg;
+          }
+        }
+
+        function setOutput(msg) {
+          var el = document.getElementById("ui_output_text");
+          if (el) el.textContent = msg;
+        }
+
+        function updateLastRefresh() {
+          var el = document.getElementById("last_refresh_ts");
+          if (!el) return;
+          var now = new Date();
+          el.textContent = now.getHours() + ":" + now.getMinutes() + ":" + now.getSeconds();
+        }
+
+        function escapeHtml(s) {
+          return String(s)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+        }
+
+        // Risk engine (same logic as Python)
+        function vibCategory(v) {
+          if (v <= 3) return "Low";
+          if (v <= 6) return "Medium";
+          return "High";
+        }
+
+        function computeRisk(input) {
+          var weatherPoints = {
+            "Clear": 0,
+            "Moderate Rain": 2,
+            "Heavy Rain": 4,
+            "Storm": 6
+          };
+          var score = 0;
+          var reasons = [];
+
+          var wp = weatherPoints[input.weather] || 0;
+          score += wp;
+          reasons.push("Weather: " + input.weather + " (+" + wp + ")");
+
+          if (input.road_construction === "Yes") { score += 3; reasons.push("Road construction: Yes (+3)"); }
+          else { reasons.push("Road construction: No (+0)"); }
+
+          if (input.disaster_condition === "Yes") { score += 5; reasons.push("Disaster condition: Yes (+5)"); }
+          else { reasons.push("Disaster condition: No (+0)"); }
+
+          if (input.signal_tampering === "Yes") { score += 4; reasons.push("Signal tampering: Yes (+4)"); }
+          else { reasons.push("Signal tampering: No (+0)"); }
+
+          var vib = Number(input.vibration_intensity);
+          var vibPts = Math.round(vib * 1.3);
+          score += vibPts;
+          reasons.push("Vibration intensity: " + vib + "/10 (+" + vibPts + ")");
+
+          var vc = vibCategory(vib);
+          if (vc === "Medium") { score += 2; reasons.push("Vibration category: Medium (+2)"); }
+          else if (vc === "High") { score += 7; reasons.push("Vibration category: High (+7)"); }
+          else { reasons.push("Vibration category: Low (+0)"); }
+
+          var level, color, icon;
+          if (score >= 18) { level = "High Risk"; color = "red"; icon = "exclamation-triangle"; }
+          else if (score >= 10) { level = "Medium Risk"; color = "orange"; icon = "exclamation-circle"; }
+          else { level = "Low Risk"; color = "green"; icon = "check-circle"; }
+
+          return {
+            score: score,
+            level: level,
+            color: color,
+            icon: icon,
+            vib_category: vc,
+            reasons: reasons
+          };
+        }
+
+        function popupHtml(region, data, risk) {
+          var bg = (risk.color === "red") ? "#ffe5e5" : (risk.color === "orange") ? "#fff2d9" : "#e7f7ec";
+          var fg = (risk.color === "red") ? "#b30000" : (risk.color === "orange") ? "#b35a00" : "#0b6b2d";
+          var bd = (risk.color === "red") ? "#ffb3b3" : (risk.color === "orange") ? "#ffd49a" : "#bfe8cd";
+          var i;
+          var reasonsHtml = "";
+          for (i = 0; i < risk.reasons.length; i++) {
+            reasonsHtml += "<li>" + escapeHtml(risk.reasons[i]) + "</li>";
+          }
+
+          var html = "";
+          html += '<div style="font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; width: 340px;">';
+          html += '  <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">';
+          html += '    <div>';
+          html += '      <div style="font-size: 16px; font-weight: 800;">' + escapeHtml(region) + '</div>';
+          html += '      <div style="font-size: 12px; color: #666;">Optical fiber threat zone (simulated + rule-based AI)</div>';
+          html += '    </div>';
+          html += '    <div style="padding:6px 10px; border-radius: 999px; font-weight:800; font-size: 12px; background:' + bg + '; color:' + fg + '; border:1px solid ' + bd + ';">';
+          html +=          escapeHtml(risk.level) + ' • Score ' + risk.score;
+          html += '    </div>';
+          html += '  </div>';
+          html += '  <table style="width:100%; border-collapse: collapse; margin-top: 10px; font-size: 12px;">';
+          html += '    <tr><td style="padding:6px 0; color:#555;">Weather</td><td style="padding:6px 0; font-weight:700;">' + escapeHtml(data.weather) + '</td></tr>';
+          html += '    <tr><td style="padding:6px 0; color:#555;">Road construction</td><td style="padding:6px 0; font-weight:700;">' + escapeHtml(data.road_construction) + '</td></tr>';
+          html += '    <tr><td style="padding:6px 0; color:#555;">Disaster condition</td><td style="padding:6px 0; font-weight:700;">' + escapeHtml(data.disaster_condition) + '</td></tr>';
+          html += '    <tr><td style="padding:6px 0; color:#555;">Signal tampering</td><td style="padding:6px 0; font-weight:700;">' + escapeHtml(data.signal_tampering) + '</td></tr>';
+          html += '    <tr><td style="padding:6px 0; color:#555;">Vibration</td><td style="padding:6px 0; font-weight:700;">' + Number(data.vibration_intensity) + '/10 (' + escapeHtml(risk.vib_category) + ' vibration risk)</td></tr>';
+          html += '  </table>';
+          html += '  <div style="margin-top: 10px; font-size: 12px;">';
+          html += '    <div style="font-weight:900; margin-bottom: 4px;">Explainable AI reasoning</div>';
+          html += '    <ul style="margin: 0 0 0 16px; padding: 0;">' + reasonsHtml + '</ul>';
+          html += '  </div>';
+          html += '</div>';
+          return html;
+        }
+
+        // Awesome markers icons (Folium includes AwesomeMarkers when using folium.Icon)
+        var ICONS = {
+          red: L.AwesomeMarkers.icon({ icon: "exclamation-triangle", prefix: "fa", markerColor: "red", iconColor: "white" }),
+          orange: L.AwesomeMarkers.icon({ icon: "exclamation-circle", prefix: "fa", markerColor: "orange", iconColor: "white" }),
+          green: L.AwesomeMarkers.icon({ icon: "check-circle", prefix: "fa", markerColor: "green", iconColor: "white" }),
+        };
+
+        function getMarker(region) {
+          var varName = PAYLOAD.markers[region];
+          return varName ? window[varName] : null;
+        }
+
+        function getSegment(segId) {
+          var v = PAYLOAD.segments[segId];
+          return v ? window[v] : null;
+        }
+
+        // State: simulated snapshot + optional manual overrides per region
+        var state = {
+          simulatedByRegion: {},
+          manualOverridesByRegion: {}
+        };
+
+        function cloneCond(c) {
+          return {
+            weather: c.weather,
+            road_construction: c.road_construction,
+            disaster_condition: c.disaster_condition,
+            signal_tampering: c.signal_tampering,
+            vibration_intensity: Number(c.vibration_intensity)
+          };
+        }
+
+        // Seed from Python baseline, but we will randomize on page load (required)
+        for (var rName in PAYLOAD.baseByRegion) {
+          if (!Object.prototype.hasOwnProperty.call(PAYLOAD.baseByRegion, rName)) continue;
+          state.simulatedByRegion[rName] = cloneCond(PAYLOAD.baseByRegion[rName]);
+        }
+
+        function mergeCond(base, override) {
+          if (!override) return cloneCond(base);
+          return {
+            weather: (override.weather != null) ? override.weather : base.weather,
+            road_construction: (override.road_construction != null) ? override.road_construction : base.road_construction,
+            disaster_condition: (override.disaster_condition != null) ? override.disaster_condition : base.disaster_condition,
+            signal_tampering: (override.signal_tampering != null) ? override.signal_tampering : base.signal_tampering,
+            vibration_intensity: (override.vibration_intensity != null) ? Number(override.vibration_intensity) : Number(base.vibration_intensity),
+          };
+        }
+
+        function updateMarker(region) {
+          var marker = getMarker(region);
+          if (!marker) return;
+
+          var base = state.simulatedByRegion[region];
+          var override = state.manualOverridesByRegion[region] || null;
+          var current = mergeCond(base, override);
+          var risk = computeRisk(current);
+
+          marker.setIcon(ICONS[risk.color]);
+
+          // Tooltip update (robust across Leaflet versions)
+          var t = region + " — " + risk.level + " (score " + risk.score + ")";
+          if (marker.getTooltip && marker.getTooltip()) {
+            marker.getTooltip().setContent(t);
+          } else if (marker.bindTooltip) {
+            marker.bindTooltip(t);
+          }
+
+          // Popup update
+          if (marker.getPopup && marker.getPopup()) {
+            marker.getPopup().setContent(popupHtml(region, current, risk));
+          } else if (marker.bindPopup) {
+            marker.bindPopup(popupHtml(region, current, risk));
+          }
+        }
+
+        function updateAllMarkers() {
+          var i;
+          for (i = 0; i < PAYLOAD.routeOrder.length; i++) {
+            updateMarker(PAYLOAD.routeOrder[i]);
+          }
+        }
+
+        function randChoice(arr) {
+          return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function randomizeSimulatedAll() {
+          var WEATHER = ["Clear", "Moderate Rain", "Heavy Rain", "Storm"];
+          var YN = ["Yes", "No"];
+          var i, name;
+          for (i = 0; i < PAYLOAD.routeOrder.length; i++) {
+            name = PAYLOAD.routeOrder[i];
+            state.simulatedByRegion[name] = {
+              weather: randChoice(WEATHER),
+              road_construction: randChoice(YN),
+              disaster_condition: randChoice(YN),
+              signal_tampering: randChoice(YN),
+              vibration_intensity: 1 + Math.floor(Math.random() * 10)
+            };
+          }
+          state.manualOverridesByRegion = {};
+          updateAllMarkers();
+          updateLastRefresh();
+          setOutput("Simulated conditions randomized. Manual overrides cleared.");
+        }
+
+        // Filtering for Search
+        function showAll() {
+          var i, region, marker;
+          for (i = 0; i < PAYLOAD.routeOrder.length; i++) {
+            region = PAYLOAD.routeOrder[i];
+            marker = getMarker(region);
+            if (marker && !MAP.hasLayer(marker)) MAP.addLayer(marker);
+          }
+          for (var segId in PAYLOAD.segments) {
+            if (!Object.prototype.hasOwnProperty.call(PAYLOAD.segments, segId)) continue;
+            var seg = getSegment(segId);
+            if (seg && !MAP.hasLayer(seg)) MAP.addLayer(seg);
+          }
+          setOutput("Showing all regions.");
+        }
+
+        function showOnlyRegion(regionName) {
+          var i, region, marker;
+          for (i = 0; i < PAYLOAD.routeOrder.length; i++) {
+            region = PAYLOAD.routeOrder[i];
+            marker = getMarker(region);
+            if (!marker) continue;
+            if (region === regionName) {
+              if (!MAP.hasLayer(marker)) MAP.addLayer(marker);
+            } else {
+              if (MAP.hasLayer(marker)) MAP.removeLayer(marker);
+            }
+          }
+
+          var keep = PAYLOAD.regionToSegments[regionName] || [];
+          for (var segId in PAYLOAD.segments) {
+            if (!Object.prototype.hasOwnProperty.call(PAYLOAD.segments, segId)) continue;
+            var seg = getSegment(segId);
+            if (!seg) continue;
+            if (keep.indexOf(segId) !== -1) {
+              if (!MAP.hasLayer(seg)) MAP.addLayer(seg);
+            } else {
+              if (MAP.hasLayer(seg)) MAP.removeLayer(seg);
+            }
+          }
+          setOutput("Filtered to region: " + regionName);
+        }
+
+        if (SEARCH && SEARCH.on) {
+          SEARCH.on("search:locationfound", function(e) {
+            showOnlyRegion(e.text);
+          });
+        }
+
+        // UI wiring
+        var uiVib = document.getElementById("ui_vibration");
+        var uiVibVal = document.getElementById("ui_vibration_value");
+        if (uiVib && uiVibVal) {
+          uiVib.addEventListener("input", function() {
+            uiVibVal.textContent = String(uiVib.value);
+          });
+        }
+
+        function readManualInputs() {
+          return {
+            weather: document.getElementById("ui_weather").value,
+            road_construction: document.getElementById("ui_road").value,
+            disaster_condition: document.getElementById("ui_disaster").value,
+            signal_tampering: document.getElementById("ui_tamper").value,
+            vibration_intensity: Number(document.getElementById("ui_vibration").value)
+          };
+        }
+
+        function applyManual() {
+          var target = document.getElementById("ui_target_region").value;
+          var manual = readManualInputs();
+          if (target === "__ALL__") {
+            var i;
+            for (i = 0; i < PAYLOAD.routeOrder.length; i++) {
+              state.manualOverridesByRegion[PAYLOAD.routeOrder[i]] = manual;
+            }
+            setOutput("Manual inputs applied to ALL regions.");
+          } else {
+            state.manualOverridesByRegion[target] = manual;
+            setOutput("Manual inputs applied to " + target + ".");
+          }
+          updateAllMarkers();
+        }
+
+        function resetManual() {
+          state.manualOverridesByRegion = {};
+          updateAllMarkers();
+          setOutput("Manual overrides cleared (back to simulated snapshot).");
+        }
+
+        document.getElementById("btn_apply").addEventListener("click", applyManual);
+        document.getElementById("btn_reset").addEventListener("click", resetManual);
+        document.getElementById("btn_refresh").addEventListener("click", randomizeSimulatedAll);
+        document.getElementById("btn_show_all").addEventListener("click", showAll);
+
+        // Success indicator + required behavior: randomize on page load
+        setStatus(true, "Controls: ready");
+        randomizeSimulatedAll();
+      } catch (err) {
+        try {
+          var t = document.getElementById("ui_status_text");
+          var d = document.getElementById("ui_status_dot");
+          if (d) d.className = "dot bad";
+          if (t) t.textContent = "Controls failed: " + err;
+        } catch (_) {}
+      }
+    });
+    </script>
+    
+    
+            <div class="folium-map" id="map_2d6db86b16510c4d26a88ff719e33108" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_2d6db86b16510c4d26a88ff719e33108 = L.map(
+                "map_2d6db86b16510c4d26a88ff719e33108",
+                {
+                    center: [12.875083333333334, 80.07433333333334],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_2d6db86b16510c4d26a88ff719e33108);
+
+            
+
+        
+    
+            var tile_layer_17c6b37a310acac9d97f50187ad9b01f = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_17c6b37a310acac9d97f50187ad9b01f.addTo(map_2d6db86b16510c4d26a88ff719e33108);
+        
+    
+            var tile_layer_511bdeb5a34130f643d1e095a5d11cb6 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_511bdeb5a34130f643d1e095a5d11cb6.addTo(map_2d6db86b16510c4d26a88ff719e33108);
+        
+    
+            var tile_layer_7ec779287be1854f5d91909bd4ce97b3 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_7ec779287be1854f5d91909bd4ce97b3.addTo(map_2d6db86b16510c4d26a88ff719e33108);
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_2d6db86b16510c4d26a88ff719e33108);
+        
+    
+            var measure_control_e5438295877af9fcc1f6ff41587fc066 = new L.Control.Measure(
+                {
+  "position": "topleft",
+  "primaryLengthUnit": "kilometers",
+  "secondaryLengthUnit": "miles",
+  "primaryAreaUnit": "sqmeters",
+  "secondaryAreaUnit": "acres",
+});
+            map_2d6db86b16510c4d26a88ff719e33108.addControl(measure_control_e5438295877af9fcc1f6ff41587fc066);
+
+            // Workaround for using this plugin with Leaflet>=1.8.0
+            // https://github.com/ljagis/leaflet-measure/issues/171
+            L.Control.Measure.include({
+                _setCaptureMarkerIcon: function () {
+                    // disable autopan
+                    this._captureMarker.options.autoPanOnFocus = false;
+                    // default function
+                    this._captureMarker.setIcon(
+                        L.divIcon({
+                            iconSize: this._map.getSize().multiplyBy(2)
+                        })
+                    );
+                },
+            });
+
+        
+    
+            var feature_group_079245bffd9f7091744718b46c6d6810 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_d22ae84e0f865ee23ce7918351027496 = L.polyline(
+                [[12.823, 80.044], [12.843, 80.061]],
+                {"bubblingMouseEvents": true, "color": "#2b6cb0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2b6cb0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 7}
+            ).addTo(feature_group_079245bffd9f7091744718b46c6d6810);
+        
+    
+            poly_line_d22ae84e0f865ee23ce7918351027496.bindTooltip(
+                `<div>
+                     Fiber route: Potheri → Guduvancheri
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_97a597d941e9b033066448d0c592635a = L.polyline(
+                [[12.843, 80.061], [12.862, 80.068]],
+                {"bubblingMouseEvents": true, "color": "#2b6cb0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2b6cb0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 7}
+            ).addTo(feature_group_079245bffd9f7091744718b46c6d6810);
+        
+    
+            poly_line_97a597d941e9b033066448d0c592635a.bindTooltip(
+                `<div>
+                     Fiber route: Guduvancheri → Urapakkam
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_a725468b58340e26af8e405b3a0068b3 = L.polyline(
+                [[12.862, 80.068], [12.8926, 80.08]],
+                {"bubblingMouseEvents": true, "color": "#2b6cb0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2b6cb0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 7}
+            ).addTo(feature_group_079245bffd9f7091744718b46c6d6810);
+        
+    
+            poly_line_a725468b58340e26af8e405b3a0068b3.bindTooltip(
+                `<div>
+                     Fiber route: Urapakkam → Vandalur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_7a2dbde5e029b494dcb83a9c5f992253 = L.polyline(
+                [[12.8926, 80.08], [12.905, 80.093]],
+                {"bubblingMouseEvents": true, "color": "#2b6cb0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2b6cb0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 7}
+            ).addTo(feature_group_079245bffd9f7091744718b46c6d6810);
+        
+    
+            poly_line_7a2dbde5e029b494dcb83a9c5f992253.bindTooltip(
+                `<div>
+                     Fiber route: Vandalur → Perungattur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3256bbaf8cc4038097c468c6d303374c = L.polyline(
+                [[12.905, 80.093], [12.9249, 80.1]],
+                {"bubblingMouseEvents": true, "color": "#2b6cb0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2b6cb0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 7}
+            ).addTo(feature_group_079245bffd9f7091744718b46c6d6810);
+        
+    
+            poly_line_3256bbaf8cc4038097c468c6d303374c.bindTooltip(
+                `<div>
+                     Fiber route: Perungattur → Tambaram
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_079245bffd9f7091744718b46c6d6810.addTo(map_2d6db86b16510c4d26a88ff719e33108);
+        
+    
+            var feature_group_6507dfd4fef58a6c119937d03cb323cb = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_d73bd49ef58af68615cb4b02dba016f9 = L.marker(
+                [12.823, 80.044],
+                {
+}
+            ).addTo(feature_group_6507dfd4fef58a6c119937d03cb323cb);
+        
+    
+            var icon_675067295be5f6fa397940d955f3c4d3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-triangle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4747265b5163c6fd24fce83aff24c39b = L.popup({
+  "maxWidth": 460,
+});
+
+        
+            
+                var html_13a44eda87ee3f4f844abfb08823783d = $(`<div id="html_13a44eda87ee3f4f844abfb08823783d" style="width: 100.0%; height: 100.0%;">     <div style="font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; width: 340px;">       <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">         <div>           <div style="font-size: 16px; font-weight: 800;">Potheri</div>           <div style="font-size: 12px; color: #666;">Optical fiber threat zone (simulated + rule-based AI)</div>         </div>         <div style="padding:6px 10px; border-radius: 999px; font-weight:800; font-size: 12px;                     background:#ffe5e5; color:#b30000; border:1px solid #ffb3b3;">           High Risk • Score 28         </div>       </div>        <table style="width:100%; border-collapse: collapse; margin-top: 10px; font-size: 12px;">         <tr><td style="padding:6px 0; color:#555;">Weather</td><td style="padding:6px 0; font-weight:700;">Heavy Rain</td></tr>         <tr><td style="padding:6px 0; color:#555;">Road construction</td><td style="padding:6px 0; font-weight:700;">No</td></tr>         <tr><td style="padding:6px 0; color:#555;">Disaster condition</td><td style="padding:6px 0; font-weight:700;">Yes</td></tr>         <tr><td style="padding:6px 0; color:#555;">Signal tampering</td><td style="padding:6px 0; font-weight:700;">No</td></tr>         <tr><td style="padding:6px 0; color:#555;">Vibration</td><td style="padding:6px 0; font-weight:700;">9/10 (High vibration risk)</td></tr>       </table>        <div style="margin-top: 10px; font-size: 12px;">         <div style="font-weight:900; margin-bottom: 4px;">Explainable AI reasoning</div>         <ul style="margin: 0 0 0 16px; padding: 0;"><li>Weather: Heavy Rain (+4)</li><li>Road construction: No (+0)</li><li>Disaster condition: Yes (+5)</li><li>Signal tampering: No (+0)</li><li>Vibration intensity: 9/10 (+12)</li><li>Vibration category: High (+7)</li></ul>       </div>     </div>     </div>`)[0];
+                popup_4747265b5163c6fd24fce83aff24c39b.setContent(html_13a44eda87ee3f4f844abfb08823783d);
+            
+        
+
+        marker_d73bd49ef58af68615cb4b02dba016f9.bindPopup(popup_4747265b5163c6fd24fce83aff24c39b)
+        ;
+
+        
+    
+    
+            marker_d73bd49ef58af68615cb4b02dba016f9.bindTooltip(
+                `<div>
+                     Potheri — High Risk (score 28)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d73bd49ef58af68615cb4b02dba016f9.setIcon(icon_675067295be5f6fa397940d955f3c4d3);
+            
+    
+            var marker_80dbb79d70d247f226ab16b8b2ef0c85 = L.marker(
+                [12.843, 80.061],
+                {
+}
+            ).addTo(feature_group_6507dfd4fef58a6c119937d03cb323cb);
+        
+    
+            var icon_e49edb115b775c189a15e7e4e9f2af45 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "exclamation-circle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_acd64fb865814d71a4d5ba8fc67e3e97 = L.popup({
+  "maxWidth": 460,
+});
+
+        
+            
+                var html_23865d96e974f03ab5ccb93e09c3e1c2 = $(`<div id="html_23865d96e974f03ab5ccb93e09c3e1c2" style="width: 100.0%; height: 100.0%;">     <div style="font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; width: 340px;">       <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">         <div>           <div style="font-size: 16px; font-weight: 800;">Guduvancheri</div>           <div style="font-size: 12px; color: #666;">Optical fiber threat zone (simulated + rule-based AI)</div>         </div>         <div style="padding:6px 10px; border-radius: 999px; font-weight:800; font-size: 12px;                     background:#fff2d9; color:#b35a00; border:1px solid #ffd49a;">           Medium Risk • Score 13         </div>       </div>        <table style="width:100%; border-collapse: collapse; margin-top: 10px; font-size: 12px;">         <tr><td style="padding:6px 0; color:#555;">Weather</td><td style="padding:6px 0; font-weight:700;">Clear</td></tr>         <tr><td style="padding:6px 0; color:#555;">Road construction</td><td style="padding:6px 0; font-weight:700;">Yes</td></tr>         <tr><td style="padding:6px 0; color:#555;">Disaster condition</td><td style="padding:6px 0; font-weight:700;">Yes</td></tr>         <tr><td style="padding:6px 0; color:#555;">Signal tampering</td><td style="padding:6px 0; font-weight:700;">Yes</td></tr>         <tr><td style="padding:6px 0; color:#555;">Vibration</td><td style="padding:6px 0; font-weight:700;">1/10 (Low vibration risk)</td></tr>       </table>        <div style="margin-top: 10px; font-size: 12px;">         <div style="font-weight:900; margin-bottom: 4px;">Explainable AI reasoning</div>         <ul style="margin: 0 0 0 16px; padding: 0;"><li>Weather: Clear (+0)</li><li>Road construction: Yes (+3)</li><li>Disaster condition: Yes (+5)</li><li>Signal tampering: Yes (+4)</li><li>Vibration intensity: 1/10 (+1)</li><li>Vibration category: Low (+0)</li></ul>       </div>     </div>     </div>`)[0];
+                popup_acd64fb865814d71a4d5ba8fc67e3e97.setContent(html_23865d96e974f03ab5ccb93e09c3e1c2);
+            
+        
+
+        marker_80dbb79d70d247f226ab16b8b2ef0c85.bindPopup(popup_acd64fb865814d71a4d5ba8fc67e3e97)
+        ;
+
+        
+    
+    
+            marker_80dbb79d70d247f226ab16b8b2ef0c85.bindTooltip(
+                `<div>
+                     Guduvancheri — Medium Risk (score 13)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_80dbb79d70d247f226ab16b8b2ef0c85.setIcon(icon_e49edb115b775c189a15e7e4e9f2af45);
+            
+    
+            var marker_c8421e46c58fe8054810aec3760c0e37 = L.marker(
+                [12.862, 80.068],
+                {
+}
+            ).addTo(feature_group_6507dfd4fef58a6c119937d03cb323cb);
+        
+    
+            var icon_fb07e048f834b4c4e1a3ddd4a87e3ee3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-triangle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_524659a9b01d31e32c12a28fde7fa04d = L.popup({
+  "maxWidth": 460,
+});
+
+        
+            
+                var html_ed1c83c2d56b3cdd97466de9fbae04ae = $(`<div id="html_ed1c83c2d56b3cdd97466de9fbae04ae" style="width: 100.0%; height: 100.0%;">     <div style="font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; width: 340px;">       <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">         <div>           <div style="font-size: 16px; font-weight: 800;">Urapakkam</div>           <div style="font-size: 12px; color: #666;">Optical fiber threat zone (simulated + rule-based AI)</div>         </div>         <div style="padding:6px 10px; border-radius: 999px; font-weight:800; font-size: 12px;                     background:#ffe5e5; color:#b30000; border:1px solid #ffb3b3;">           High Risk • Score 34         </div>       </div>        <table style="width:100%; border-collapse: collapse; margin-top: 10px; font-size: 12px;">         <tr><td style="padding:6px 0; color:#555;">Weather</td><td style="padding:6px 0; font-weight:700;">Storm</td></tr>         <tr><td style="padding:6px 0; color:#555;">Road construction</td><td style="padding:6px 0; font-weight:700;">No</td></tr>         <tr><td style="padding:6px 0; color:#555;">Disaster condition</td><td style="padding:6px 0; font-weight:700;">Yes</td></tr>         <tr><td style="padding:6px 0; color:#555;">Signal tampering</td><td style="padding:6px 0; font-weight:700;">Yes</td></tr>         <tr><td style="padding:6px 0; color:#555;">Vibration</td><td style="padding:6px 0; font-weight:700;">9/10 (High vibration risk)</td></tr>       </table>        <div style="margin-top: 10px; font-size: 12px;">         <div style="font-weight:900; margin-bottom: 4px;">Explainable AI reasoning</div>         <ul style="margin: 0 0 0 16px; padding: 0;"><li>Weather: Storm (+6)</li><li>Road construction: No (+0)</li><li>Disaster condition: Yes (+5)</li><li>Signal tampering: Yes (+4)</li><li>Vibration intensity: 9/10 (+12)</li><li>Vibration category: High (+7)</li></ul>       </div>     </div>     </div>`)[0];
+                popup_524659a9b01d31e32c12a28fde7fa04d.setContent(html_ed1c83c2d56b3cdd97466de9fbae04ae);
+            
+        
+
+        marker_c8421e46c58fe8054810aec3760c0e37.bindPopup(popup_524659a9b01d31e32c12a28fde7fa04d)
+        ;
+
+        
+    
+    
+            marker_c8421e46c58fe8054810aec3760c0e37.bindTooltip(
+                `<div>
+                     Urapakkam — High Risk (score 34)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c8421e46c58fe8054810aec3760c0e37.setIcon(icon_fb07e048f834b4c4e1a3ddd4a87e3ee3);
+            
+    
+            var marker_679447ea092efa1242221310925b20a9 = L.marker(
+                [12.8926, 80.08],
+                {
+}
+            ).addTo(feature_group_6507dfd4fef58a6c119937d03cb323cb);
+        
+    
+            var icon_bde873958b3dfb2c54a8a87c39fdc279 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "exclamation-circle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3511dcb4e64bab636ae4b16a985274a4 = L.popup({
+  "maxWidth": 460,
+});
+
+        
+            
+                var html_03fff2c15ceac043350fb5f5e751041e = $(`<div id="html_03fff2c15ceac043350fb5f5e751041e" style="width: 100.0%; height: 100.0%;">     <div style="font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; width: 340px;">       <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">         <div>           <div style="font-size: 16px; font-weight: 800;">Vandalur</div>           <div style="font-size: 12px; color: #666;">Optical fiber threat zone (simulated + rule-based AI)</div>         </div>         <div style="padding:6px 10px; border-radius: 999px; font-weight:800; font-size: 12px;                     background:#fff2d9; color:#b35a00; border:1px solid #ffd49a;">           Medium Risk • Score 11         </div>       </div>        <table style="width:100%; border-collapse: collapse; margin-top: 10px; font-size: 12px;">         <tr><td style="padding:6px 0; color:#555;">Weather</td><td style="padding:6px 0; font-weight:700;">Moderate Rain</td></tr>         <tr><td style="padding:6px 0; color:#555;">Road construction</td><td style="padding:6px 0; font-weight:700;">Yes</td></tr>         <tr><td style="padding:6px 0; color:#555;">Disaster condition</td><td style="padding:6px 0; font-weight:700;">Yes</td></tr>         <tr><td style="padding:6px 0; color:#555;">Signal tampering</td><td style="padding:6px 0; font-weight:700;">No</td></tr>         <tr><td style="padding:6px 0; color:#555;">Vibration</td><td style="padding:6px 0; font-weight:700;">1/10 (Low vibration risk)</td></tr>       </table>        <div style="margin-top: 10px; font-size: 12px;">         <div style="font-weight:900; margin-bottom: 4px;">Explainable AI reasoning</div>         <ul style="margin: 0 0 0 16px; padding: 0;"><li>Weather: Moderate Rain (+2)</li><li>Road construction: Yes (+3)</li><li>Disaster condition: Yes (+5)</li><li>Signal tampering: No (+0)</li><li>Vibration intensity: 1/10 (+1)</li><li>Vibration category: Low (+0)</li></ul>       </div>     </div>     </div>`)[0];
+                popup_3511dcb4e64bab636ae4b16a985274a4.setContent(html_03fff2c15ceac043350fb5f5e751041e);
+            
+        
+
+        marker_679447ea092efa1242221310925b20a9.bindPopup(popup_3511dcb4e64bab636ae4b16a985274a4)
+        ;
+
+        
+    
+    
+            marker_679447ea092efa1242221310925b20a9.bindTooltip(
+                `<div>
+                     Vandalur — Medium Risk (score 11)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_679447ea092efa1242221310925b20a9.setIcon(icon_bde873958b3dfb2c54a8a87c39fdc279);
+            
+    
+            var marker_d712fa3e10f1334c81e95b87b9619281 = L.marker(
+                [12.905, 80.093],
+                {
+}
+            ).addTo(feature_group_6507dfd4fef58a6c119937d03cb323cb);
+        
+    
+            var icon_e807a188ed8bff27a955dd18d3d8a77d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-triangle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_464f287f62172fd996b489ad7d957ee1 = L.popup({
+  "maxWidth": 460,
+});
+
+        
+            
+                var html_f96112f19f92fe3ed16b8aab998702c8 = $(`<div id="html_f96112f19f92fe3ed16b8aab998702c8" style="width: 100.0%; height: 100.0%;">     <div style="font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; width: 340px;">       <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">         <div>           <div style="font-size: 16px; font-weight: 800;">Perungattur</div>           <div style="font-size: 12px; color: #666;">Optical fiber threat zone (simulated + rule-based AI)</div>         </div>         <div style="padding:6px 10px; border-radius: 999px; font-weight:800; font-size: 12px;                     background:#ffe5e5; color:#b30000; border:1px solid #ffb3b3;">           High Risk • Score 24         </div>       </div>        <table style="width:100%; border-collapse: collapse; margin-top: 10px; font-size: 12px;">         <tr><td style="padding:6px 0; color:#555;">Weather</td><td style="padding:6px 0; font-weight:700;">Moderate Rain</td></tr>         <tr><td style="padding:6px 0; color:#555;">Road construction</td><td style="padding:6px 0; font-weight:700;">Yes</td></tr>         <tr><td style="padding:6px 0; color:#555;">Disaster condition</td><td style="padding:6px 0; font-weight:700;">Yes</td></tr>         <tr><td style="padding:6px 0; color:#555;">Signal tampering</td><td style="padding:6px 0; font-weight:700;">Yes</td></tr>         <tr><td style="padding:6px 0; color:#555;">Vibration</td><td style="padding:6px 0; font-weight:700;">6/10 (Medium vibration risk)</td></tr>       </table>        <div style="margin-top: 10px; font-size: 12px;">         <div style="font-weight:900; margin-bottom: 4px;">Explainable AI reasoning</div>         <ul style="margin: 0 0 0 16px; padding: 0;"><li>Weather: Moderate Rain (+2)</li><li>Road construction: Yes (+3)</li><li>Disaster condition: Yes (+5)</li><li>Signal tampering: Yes (+4)</li><li>Vibration intensity: 6/10 (+8)</li><li>Vibration category: Medium (+2)</li></ul>       </div>     </div>     </div>`)[0];
+                popup_464f287f62172fd996b489ad7d957ee1.setContent(html_f96112f19f92fe3ed16b8aab998702c8);
+            
+        
+
+        marker_d712fa3e10f1334c81e95b87b9619281.bindPopup(popup_464f287f62172fd996b489ad7d957ee1)
+        ;
+
+        
+    
+    
+            marker_d712fa3e10f1334c81e95b87b9619281.bindTooltip(
+                `<div>
+                     Perungattur — High Risk (score 24)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d712fa3e10f1334c81e95b87b9619281.setIcon(icon_e807a188ed8bff27a955dd18d3d8a77d);
+            
+    
+            var marker_139cbe6c6573e579285bb9ab07e0c699 = L.marker(
+                [12.9249, 80.1],
+                {
+}
+            ).addTo(feature_group_6507dfd4fef58a6c119937d03cb323cb);
+        
+    
+            var icon_6f61d1819d7d42227f6ff36d8ec10b05 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "exclamation-circle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5694a44453a0e72167b3e033047fc266 = L.popup({
+  "maxWidth": 460,
+});
+
+        
+            
+                var html_3bbce64b9a24ffd474e91a29a7b3afb6 = $(`<div id="html_3bbce64b9a24ffd474e91a29a7b3afb6" style="width: 100.0%; height: 100.0%;">     <div style="font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; width: 340px;">       <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">         <div>           <div style="font-size: 16px; font-weight: 800;">Tambaram</div>           <div style="font-size: 12px; color: #666;">Optical fiber threat zone (simulated + rule-based AI)</div>         </div>         <div style="padding:6px 10px; border-radius: 999px; font-weight:800; font-size: 12px;                     background:#fff2d9; color:#b35a00; border:1px solid #ffd49a;">           Medium Risk • Score 14         </div>       </div>        <table style="width:100%; border-collapse: collapse; margin-top: 10px; font-size: 12px;">         <tr><td style="padding:6px 0; color:#555;">Weather</td><td style="padding:6px 0; font-weight:700;">Storm</td></tr>         <tr><td style="padding:6px 0; color:#555;">Road construction</td><td style="padding:6px 0; font-weight:700;">No</td></tr>         <tr><td style="padding:6px 0; color:#555;">Disaster condition</td><td style="padding:6px 0; font-weight:700;">No</td></tr>         <tr><td style="padding:6px 0; color:#555;">Signal tampering</td><td style="padding:6px 0; font-weight:700;">No</td></tr>         <tr><td style="padding:6px 0; color:#555;">Vibration</td><td style="padding:6px 0; font-weight:700;">5/10 (Medium vibration risk)</td></tr>       </table>        <div style="margin-top: 10px; font-size: 12px;">         <div style="font-weight:900; margin-bottom: 4px;">Explainable AI reasoning</div>         <ul style="margin: 0 0 0 16px; padding: 0;"><li>Weather: Storm (+6)</li><li>Road construction: No (+0)</li><li>Disaster condition: No (+0)</li><li>Signal tampering: No (+0)</li><li>Vibration intensity: 5/10 (+6)</li><li>Vibration category: Medium (+2)</li></ul>       </div>     </div>     </div>`)[0];
+                popup_5694a44453a0e72167b3e033047fc266.setContent(html_3bbce64b9a24ffd474e91a29a7b3afb6);
+            
+        
+
+        marker_139cbe6c6573e579285bb9ab07e0c699.bindPopup(popup_5694a44453a0e72167b3e033047fc266)
+        ;
+
+        
+    
+    
+            marker_139cbe6c6573e579285bb9ab07e0c699.bindTooltip(
+                `<div>
+                     Tambaram — Medium Risk (score 14)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_139cbe6c6573e579285bb9ab07e0c699.setIcon(icon_6f61d1819d7d42227f6ff36d8ec10b05);
+            
+    
+            feature_group_6507dfd4fef58a6c119937d03cb323cb.addTo(map_2d6db86b16510c4d26a88ff719e33108);
+        
+    
+
+        function geo_json_94788faeea77673b8c138283cec6b9db_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_94788faeea77673b8c138283cec6b9db = L.geoJson(null, {
+                onEachFeature: geo_json_94788faeea77673b8c138283cec6b9db_onEachFeature,
+            
+            ...{
+}
+        });
+
+        function geo_json_94788faeea77673b8c138283cec6b9db_add (data) {
+            geo_json_94788faeea77673b8c138283cec6b9db
+                .addData(data);
+        }
+            geo_json_94788faeea77673b8c138283cec6b9db_add({"features": [{"geometry": {"coordinates": [80.044, 12.823], "type": "Point"}, "properties": {"name": "Potheri"}, "type": "Feature"}, {"geometry": {"coordinates": [80.061, 12.843], "type": "Point"}, "properties": {"name": "Guduvancheri"}, "type": "Feature"}, {"geometry": {"coordinates": [80.068, 12.862], "type": "Point"}, "properties": {"name": "Urapakkam"}, "type": "Feature"}, {"geometry": {"coordinates": [80.08, 12.8926], "type": "Point"}, "properties": {"name": "Vandalur"}, "type": "Feature"}, {"geometry": {"coordinates": [80.093, 12.905], "type": "Point"}, "properties": {"name": "Perungattur"}, "type": "Feature"}, {"geometry": {"coordinates": [80.1, 12.9249], "type": "Point"}, "properties": {"name": "Tambaram"}, "type": "Feature"}], "type": "FeatureCollection"});
+        geo_json_94788faeea77673b8c138283cec6b9db.setStyle(function(feature) {return feature.properties.style;});
+
+        
+    
+    geo_json_94788faeea77673b8c138283cec6b9db.bindPopup(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["name"];
+    let aliases = ["Region"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+            
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "className": "foliumpopup",
+});
+                     
+    
+            var geo_json_94788faeea77673b8c138283cec6b9dbsearchControl = new L.Control.Search({
+                layer: geo_json_94788faeea77673b8c138283cec6b9db,
+                
+                propertyName: 'name',
+                
+                collapsed: false,
+                textPlaceholder: 'Search region (Potheri, Tambaram, ...)',
+                position:'topright',
+            
+                initial: false,
+                
+                hideMarkerOnCollapse: true
+            
+                });
+                geo_json_94788faeea77673b8c138283cec6b9dbsearchControl.on('search:locationfound', function(e) {
+                    geo_json_94788faeea77673b8c138283cec6b9db.setStyle(function(feature){
+                        return feature.properties.style
+                    })
+                    
+                    e.layer.setStyle({
+  "zoom": 14,
+});
+                    
+                    if(e.layer._popup)
+                        e.layer.openPopup();
+                })
+                geo_json_94788faeea77673b8c138283cec6b9dbsearchControl.on('search:collapsed', function(e) {
+                        geo_json_94788faeea77673b8c138283cec6b9db.setStyle(function(feature){
+                            return feature.properties.style
+                    });
+                });
+            map_2d6db86b16510c4d26a88ff719e33108.addControl( geo_json_94788faeea77673b8c138283cec6b9dbsearchControl );
+
+        
+    
+            var layer_control_da72af8e50149251c9a6061759168378_layers = {
+                base_layers : {
+                    "Light (Positron)" : tile_layer_17c6b37a310acac9d97f50187ad9b01f,
+                    "OpenStreetMap" : tile_layer_511bdeb5a34130f643d1e095a5d11cb6,
+                    "Dark" : tile_layer_7ec779287be1854f5d91909bd4ce97b3,
+                },
+                overlays :  {
+                    "Optical Fiber Routes" : feature_group_079245bffd9f7091744718b46c6d6810,
+                    "Risk Zones" : feature_group_6507dfd4fef58a6c119937d03cb323cb,
+                    "Search Index (hidden)" : geo_json_94788faeea77673b8c138283cec6b9db,
+                },
+            };
+            let layer_control_da72af8e50149251c9a6061759168378 = L.control.layers(
+                layer_control_da72af8e50149251c9a6061759168378_layers.base_layers,
+                layer_control_da72af8e50149251c9a6061759168378_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_2d6db86b16510c4d26a88ff719e33108);
+
+        
+</script>
+</html>

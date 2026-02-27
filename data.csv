@@ -1,0 +1,7 @@
+region,latitude,longitude,weather,road_construction,disaster_condition,signal_tampering,vibration_intensity,vibration_category,risk_score,risk_level
+Potheri,12.823,80.044,Heavy Rain,No,Yes,No,9,High,28,High Risk
+Guduvancheri,12.843,80.061,Clear,Yes,Yes,Yes,1,Low,13,Medium Risk
+Urapakkam,12.862,80.068,Storm,No,Yes,Yes,9,High,34,High Risk
+Vandalur,12.8926,80.08,Moderate Rain,Yes,Yes,No,1,Low,11,Medium Risk
+Perungattur,12.905,80.093,Moderate Rain,Yes,Yes,Yes,6,Medium,24,High Risk
+Tambaram,12.9249,80.1,Storm,No,No,No,5,Medium,14,Medium Risk
